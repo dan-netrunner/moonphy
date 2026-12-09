@@ -53,6 +53,11 @@ app.*.map.json
 .env.*
 *.pem
 *.key
+
+# Signing key material (defense in depth; android/.gitignore also covers these)
+*.jks
+*.keystore
+key.properties
 docs/brand/
 web/brand.html
 web/brand/
