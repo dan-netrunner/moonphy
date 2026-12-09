@@ -192,21 +192,33 @@ class _TarotReadingDialogState extends State<TarotReadingDialog> {
                   alignment: WrapAlignment.spaceBetween,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: Text(
-                        strings.closeLabel,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: colors.textSecondary,
-                          letterSpacing: 0.8,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.schedule_rounded,
+                          size: 15,
+                          color: colors.secondaryCyan,
                         ),
-                      ),
+                        const SizedBox(width: 7),
+                        Flexible(
+                          child: Text(
+                            strings.tarotDailyResetNote,
+                            key: const Key('tarot_daily_reset_note'),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: colors.textSecondary,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                          ),
+                        ),
+                      ],
                     ),
                     _NeonActionButton(
-                      buttonKey: const Key('tarot_draw_another_button'),
-                      icon: Icons.casino_outlined,
-                      label: strings.tarotDrawAnother.toUpperCase(),
-                      onPressed: _isLoading ? null : _drawCard,
+                      buttonKey: const Key('tarot_footer_close_button'),
+                      icon: Icons.check_rounded,
+                      label: strings.closeLabel.toUpperCase(),
+                      onPressed: () => Navigator.of(context).pop(),
                     ),
                   ],
                 ),

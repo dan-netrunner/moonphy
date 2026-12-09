@@ -22,16 +22,19 @@ Future<void> main() async {
   final themeController = ThemeController();
   final rotationController = LunarRotationController();
   final localeController = LocaleController();
+  final tarotService = TarotService();
   await Future.wait([
     themeController.load(),
     rotationController.load(),
     localeController.load(),
+    tarotService.clearIfExpired(),
   ]);
   runApp(
     FaseLunarApp(
       themeController: themeController,
       rotationController: rotationController,
       localeController: localeController,
+      tarotService: tarotService,
     ),
   );
 }

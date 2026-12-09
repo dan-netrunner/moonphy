@@ -493,6 +493,22 @@
       }
 
       var now = new Date();
+      // Auto-clear expired daily Tarot card in localStorage after local 00:00
+      try {
+        var todayKey = now.getFullYear() + '-' +
+          String(now.getMonth() + 1).padStart(2, '0') + '-' +
+          String(now.getDate()).padStart(2, '0');
+        var tarotKey = 'flutter.moonphy_daily_tarot_reading_v1';
+        var storedRaw = window.localStorage.getItem(tarotKey);
+        if (storedRaw) {
+          var parsedStr = JSON.parse(storedRaw);
+          var parsedObj = typeof parsedStr === 'string' ? JSON.parse(parsedStr) : parsedStr;
+          if (!parsedObj || parsedObj.dateKey !== todayKey) {
+            window.localStorage.removeItem(tarotKey);
+          }
+        }
+      } catch (_) {}
+
       var today = phaseInfo(now);
       var path = window.location.pathname.toLowerCase();
 

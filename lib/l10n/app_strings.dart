@@ -503,6 +503,13 @@ class AppStrings {
     fr: 'Tirer une autre carte',
   );
 
+  String get tarotDailyResetNote => _pick(
+    es: 'Tu carta del día • Se renueva a las 00:00',
+    en: 'Your daily card • Resets at 00:00',
+    pt: 'Sua carta do dia • Renova às 00:00',
+    fr: 'Votre carte du jour • Renouvelée à 00:00',
+  );
+
   String get tarotRetry => _pick(
     es: 'Reintentar',
     en: 'Try again',

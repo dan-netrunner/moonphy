@@ -147,6 +147,8 @@ TarotService _createTestTarotService() {
   return TarotService(
     httpClient: _MockTarotClient(),
     random: math.Random(42),
+    nowProvider: () => DateTime(2026, 12, 8, 14, 0),
+    enableMidnightTimer: false,
   );
 }
 
@@ -230,17 +232,23 @@ void main() {
         find.text('Un sendero lunar luminoso se despliega entre dos torres antiguas.'),
         findsOneWidget,
       );
+      expect(
+        find.text('Tu carta del día • Se renueva a las 00:00'),
+        findsOneWidget,
+      );
 
-      // Draw another card
-      await tester.tap(find.byKey(const Key('tarot_draw_another_button')));
+      // Close dialog and tap "Ver mi futuro" again -> must show the EXACT SAME daily card
+      await tester.tap(find.byKey(const Key('tarot_close_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('tarot_reading_dialog')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('tarot_future_button')));
       await tester.pumpAndSettle();
       expect(
         tester.widget<Text>(find.byKey(const Key('tarot_card_name'))).data,
-        'La Estrella',
+        'La Luna',
       );
-
-      // Close dialog
-      await tester.tap(find.byKey(const Key('tarot_close_button')));
+      await tester.tap(find.byKey(const Key('tarot_footer_close_button')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('tarot_reading_dialog')), findsNothing);
 
