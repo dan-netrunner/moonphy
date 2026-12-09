@@ -69,10 +69,16 @@ class TarotCard {
     return '$imageBaseUrl/$fileName';
   }
 
+  static final RegExp _majorCodePattern = RegExp(r'^ar(0[0-9]|1[0-9]|2[01])$');
+  static final RegExp _minorCodePattern = RegExp(
+    r'^(cu|pe|sw|wa)(ac|0[2-9]|10|pa|kn|qu|ki)$',
+  );
+
   static String imageFileNameForShortName(String nameShort) {
     final code = nameShort.trim().toLowerCase();
-    if (code.startsWith('ar') && code.length >= 4) {
-      return 'm${code.substring(2)}.jpg';
+    final majorMatch = _majorCodePattern.firstMatch(code);
+    if (majorMatch != null) {
+      return 'm${majorMatch.group(1)}.jpg';
     }
     const suitPrefix = <String, String>{
       'cu': 'c',
@@ -87,13 +93,12 @@ class TarotCard {
       'qu': '13',
       'ki': '14',
     };
-    if (code.length >= 4) {
-      final s = suitPrefix[code.substring(0, 2)];
-      if (s != null) {
-        final rawRank = code.substring(2);
-        final r = rankMap[rawRank] ?? rawRank;
-        return '$s$r.jpg';
-      }
+    final minorMatch = _minorCodePattern.firstMatch(code);
+    if (minorMatch != null) {
+      final s = suitPrefix[minorMatch.group(1)!]!;
+      final rawRank = minorMatch.group(2)!;
+      final r = rankMap[rawRank] ?? rawRank;
+      return '$s$r.jpg';
     }
     return 'm00.jpg';
   }

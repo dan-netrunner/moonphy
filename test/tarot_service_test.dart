@@ -112,6 +112,12 @@ void main() {
         expect(url, startsWith('${TarotCard.imageBaseUrl}/'));
         expect(url, endsWith('.jpg'));
       }
+
+      // Reject path-traversal or malformed short codes safely
+      expect(TarotCard.imageFileNameForShortName('ar../../evil'), 'm00.jpg');
+      expect(TarotCard.imageFileNameForShortName('cu../other'), 'm00.jpg');
+      expect(TarotCard.imageFileNameForShortName('ar99'), 'm00.jpg');
+      expect(TarotCard.imageFileNameForShortName('javascript:alert(1)'), 'm00.jpg');
     });
 
     test('returns traditional localized titles for Spanish, Portuguese, and French', () {

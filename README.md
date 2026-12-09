@@ -9,6 +9,7 @@
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100%2F100%2F100-16D9D1?style=for-the-badge&logo=lighthouse&logoColor=140148)](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fmoonphy.netdan.dev)
 [![Firebase Hosting](https://img.shields.io/badge/Hosting-Firebase%20Multi--Site-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](./firebase.json)
 [![Security](https://img.shields.io/badge/Security-OWASP%20Hardened-10B981?style=for-the-badge&logo=owasp&logoColor=white)](./firebase.json)
+[![License](https://img.shields.io/badge/License-Proprietary%20(All%20Rights%20Reserved)-EF4444?style=for-the-badge)](./LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/netdan)
 
 **Moonphy** (`moonphy.netdan.dev` — _"Living between lunar cycles"_) is a responsive **Flutter Web & Mobile** lunar calendar and daily one-card Tarot application built with an astronomical **NASA LRO** 3D-rotatable Moon, official **USNO** phase ephemerides in the user's local timezone, bilingual **EN / ES** support, adaptive **Dark Neon / Light Sakura** themes, and **100 / 100 / 100 / 100** Lighthouse scores on mobile and desktop.
@@ -120,6 +121,14 @@ python3 -m http.server 8181 --bind 127.0.0.1 --directory build/web
 # 6. Deploy exclusively to the moonphy Firebase Hosting multi-site target
 firebase deploy --only hosting:moonphy --project soul-cloud-tech
 ```
+
+---
+
+## License
+
+**Proprietary — All Rights Reserved.** See [`LICENSE`](./LICENSE) for full terms.
+
+This repository is publicly visible solely for inspection and portfolio reference. You may **not** copy, modify, host, distribute, or use this software or its brand assets without prior express written authorization from the copyright holder.
 
 ---
 

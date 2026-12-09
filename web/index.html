@@ -599,7 +599,15 @@
           var cls = 'sh-arc-day' + (off === 0 ? ' mid' : (Math.abs(off) === 1 ? ' d1' : ' d2'));
           var node = document.createElement('div');
           node.className = cls;
-          node.innerHTML = '<span class="sh-arc-dot"></span><span>' + lbl + '</span><span>' + info.illum + '%</span>';
+          var dot = document.createElement('span');
+          dot.className = 'sh-arc-dot';
+          var lblEl = document.createElement('span');
+          lblEl.textContent = lbl;
+          var pctEl = document.createElement('span');
+          pctEl.textContent = info.illum + '%';
+          node.appendChild(dot);
+          node.appendChild(lblEl);
+          node.appendChild(pctEl);
           arcEl.appendChild(node);
         }
       }
