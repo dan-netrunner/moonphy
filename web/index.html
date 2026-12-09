@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Check today's moon phase, monthly lunar calendar with illumination percentage, and draw a daily one-card Tarot reading on Moonphy.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#140148">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FDF8FC">
+  <link rel="canonical" href="https://moonphy.netdan.dev/">
+  <link rel="ard" href="/.well-known/ard.json" type="application/json">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moonphy">
+  <meta property="og:title" content="Moonphy — Daily Lunar Calendar &amp; One-Card Tarot">
+  <meta property="og:description" content="Check today's moon phase, full monthly lunar calendar, and draw a daily one-card Tarot reading.">
+  <meta property="og:url" content="https://moonphy.netdan.dev/">
+  <meta property="og:image" content="https://moonphy.netdan.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moonphy — Daily Lunar Calendar and One-Card Tarot Reading">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moonphy — Daily Lunar Calendar &amp; One-Card Tarot">
+  <meta name="twitter:description" content="Daily lunar calendar and one-card Tarot reading at moonphy.netdan.dev.">
+  <meta name="twitter:image" content="https://moonphy.netdan.dev/og-image.png">
+
+  <!-- iOS / PWA meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Moonphy">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <!-- Preconnects -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Non-blocking Google Fonts (Newsreader + Inter) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  </noscript>
+
+  <title>Moonphy — Daily Lunar Calendar &amp; One-Card Tarot</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Moonphy",
+    "url": "https://moonphy.netdan.dev/",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["en", "es"],
+    "description": "Daily and monthly lunar calendar with real-time moon phase, illumination percentage, and daily one-card Tarot readings.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #FDF8FC;
+      --surface: #FFFFFF;
+      --bar: rgba(255, 255, 255, 0.90);
+      --indigo: #F5EEFC;
+      --border: #E7D8F2;
+      --fg: #1B0D3A;
+      --sec: #523E73;
+      --muted: #6C588C;
+      --accent: #4A339F;
+      --accent-fg: #FFFFFF;
+      --cyan: #0D9488;
+      --ring: rgba(74, 51, 159, 0.26);
+      --glow: rgba(141, 28, 137, 0.22);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E0524;
+        --surface: #1B0D40;
+        --bar: rgba(18, 6, 48, 0.88);
+        --indigo: #170A38;
+        --border: #3E2873;
+        --fg: #F5EEFF;
+        --sec: #D6C4EC;
+        --muted: #B6A3D2;
+        --accent: #F882A4;
+        --accent-fg: #140148;
+        --cyan: #16D9D1;
+        --ring: rgba(248, 130, 164, 0.36);
+        --glow: rgba(248, 130, 164, 0.34);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    #moonphy-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(124, 92, 250, 0.14), transparent 55%),
+        var(--bg);
+      transition: opacity 0.24s ease;
+    }
+
+    #moonphy-shell.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sh-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bar);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sh-header-in {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sh-side { flex: 1; display: flex; align-items: center; min-width: 0; }
+    .sh-side.right { justify-content: flex-end; gap: 8px; }
+
+    .sh-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .sh-brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.4px solid var(--ring);
+      display: block;
+    }
+
+    .sh-brand span {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .sh-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .sh-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .sh-nav a.active {
+      color: var(--fg);
+      border-bottom-color: var(--accent);
+    }
+
+    .sh-pill-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--indigo);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sec);
+      white-space: nowrap;
+    }
+
+    .sh-main {
+      flex: 1;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .sh-date {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .sh-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(32px, 6vw, 42px);
+      font-weight: 500;
+      line-height: 1.12;
+      margin: 0 0 10px;
+      color: var(--fg);
+    }
+
+    .sh-desc {
+      max-width: 480px;
+      margin: 0 auto 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--sec);
+    }
+
+    .sh-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      cursor: pointer;
+    }
+
+    .sh-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin: 22px 0;
+    }
+
+    .sh-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--indigo);
+      color: var(--sec);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sh-ring {
+      width: 232px;
+      height: 232px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--indigo);
+      border: 1.5px solid var(--ring);
+      box-shadow: 0 0 42px var(--glow);
+    }
+
+    .sh-aperture {
+      width: 194px;
+      height: 194px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #152233 0%, #0E1621 62%, #090D14 100%);
+      border: 1.5px solid rgba(248, 130, 164, 0.25);
+    }
+
+    .sh-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .sh-metric {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sh-metric .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .sh-metric .dot.cyan { background: var(--cyan); }
+
+    .sh-arc-wrap {
+      width: 100%;
+      max-width: 560px;
+      padding-top: 12px;
+      border-top: 1.4px solid var(--ring);
+      border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .sh-arc-day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .sh-arc-day.mid { color: var(--fg); font-weight: 700; }
+    .sh-arc-day.d1 { margin-top: 10px; }
+    .sh-arc-day.d2 { margin-top: 22px; }
+
+    .sh-arc-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.45;
+    }
+
+    .sh-arc-day.mid .sh-arc-dot {
+      width: 11px;
+      height: 11px;
+      opacity: 1;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .sh-loading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      opacity: 0;
+      z-index: 20;
+      transition: opacity 0.18s ease, transform 1.2s ease-out;
+    }
+
+    .sh-loading-bar.active {
+      opacity: 1;
+      transform: scaleX(0.85);
+    }
+
+    @media (max-width: 767px) {
+      .sh-nav { display: none; }
+      .sh-header-in { padding: 11px 16px; }
+      .sh-stage { gap: 14px; }
+      .sh-ring { width: 210px; height: 210px; }
+      .sh-aperture { width: 176px; height: 176px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sh-loading-bar" id="sh-loader" aria-hidden="true"></div>
+
+  <!-- Instant Astronomical App Shell: renders today's real moon phase in <0.5s;
+       hydrates the full interactive Flutter Web app on first user interaction. -->
+  <div id="moonphy-shell">
+    <header class="sh-header">
+      <div class="sh-header-in">
+        <div class="sh-side">
+          <a class="sh-brand" href="/" aria-label="Moonphy">
+            <img src="favicon.png" width="36" height="36" alt="Moonphy">
+            <span>Moonphy</span>
+          </a>
+        </div>
+        <nav class="sh-nav" aria-label="Primary navigation">
+          <a href="/" id="sh-nav-daily" class="active">Today</a>
+          <a href="/calendar" id="sh-nav-cal">Monthly Calendar</a>
+          <a href="/about" id="sh-nav-about">About</a>
+        </nav>
+        <div class="sh-side right">
+          <span class="sh-pill-chip" id="sh-lang-chip">EN / ES</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="sh-main" id="sh-main">
+      <div>
+        <div class="sh-date" id="sh-date">TODAY</div>
+        <h1 class="sh-title" id="sh-title">Moonphy</h1>
+        <p class="sh-desc" id="sh-desc">
+          Check today's lunar phase, illumination percentage, and full monthly lunar calendar, paired with a daily one-card Tarot reading.
+        </p>
+        <button class="sh-cta" type="button" id="sh-cta">✦ See my future</button>
+      </div>
+
+      <div class="sh-stage" id="sh-stage">
+        <button class="sh-arrow" type="button" aria-label="Previous day">‹</button>
+        <div class="sh-ring">
+          <div class="sh-aperture">
+            <canvas id="sh-moon-canvas" width="136" height="136" aria-label="Current lunar phase"></canvas>
+          </div>
+        </div>
+        <button class="sh-arrow" type="button" aria-label="Next day">›</button>
+      </div>
+
+      <div class="sh-metrics" id="sh-metrics">
+        <span class="sh-metric"><span class="dot"></span><span id="sh-illum">Illumination --%</span></span>
+        <span class="sh-metric"><span class="dot"></span><span id="sh-age">Lunar age -- days</span></span>
+        <span class="sh-metric"><span class="dot cyan"></span><span id="sh-cycle">Lunar cycle</span></span>
+      </div>
+
+      <div class="sh-arc-wrap" id="sh-arc" aria-label="5-day lunar forecast"></div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var SYNODIC = 29.530588853;
+      var REF_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14, 0);
+      var lang = ((navigator.language || 'en').slice(0, 2).toLowerCase() === 'es') ? 'es' : 'en';
+      var isEs = lang === 'es';
+      document.documentElement.lang = lang;
+
+      function phaseInfo(date) {
+        var utcNoon = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12, 0, 0);
+        var days = (utcNoon - REF_NEW_MOON) / 86400000;
+        var frac = ((days / SYNODIC) % 1 + 1) % 1;
+        var age = frac * SYNODIC;
+        var illum = Math.round(((1 - Math.cos(2 * Math.PI * frac)) / 2) * 100);
+        var waxing = frac < 0.5;
+        var idx = Math.floor(((frac + 0.0625) % 1) * 8);
+        var namesEs = ['Luna Nueva','Luna Creciente','Cuarto Creciente','Luna Gibosa Creciente','Luna Llena','Luna Menguante Gibosa','Cuarto Menguante','Luna Menguante'];
+        var namesEn = ['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
+        return { frac: frac, age: age, illum: illum, waxing: waxing, name: (isEs ? namesEs : namesEn)[idx] };
+      }
+
+      var now = new Date();
+      var today = phaseInfo(now);
+      var path = window.location.pathname.toLowerCase();
+
+      var navDaily = document.getElementById('sh-nav-daily');
+      var navCal = document.getElementById('sh-nav-cal');
+      var navAbout = document.getElementById('sh-nav-about');
+      if (isEs) {
+        navDaily.textContent = 'Hoy';
+        navCal.textContent = 'Calendario Mensual';
+        navAbout.textContent = 'Acerca';
+        document.getElementById('sh-cta').textContent = '✦ Ver mi futuro';
+        document.getElementById('sh-desc').textContent =
+          'Consulta la fase lunar de hoy, el calendario lunar mensual con porcentaje de iluminación y recibe una lectura diaria de Tarot de una sola carta.';
+      }
+
+      if (path === '/about' || path === '/about/') {
+        navDaily.classList.remove('active');
+        navAbout.classList.add('active');
+        document.getElementById('sh-date').textContent = isEs ? 'ACERCA DE MOONPHY' : 'ABOUT MOONPHY';
+        document.getElementById('sh-title').textContent = isEs
+          ? 'Calendario Lunar y Lectura de Tarot de 1 Carta'
+          : 'Lunar Calendar & One-Card Tarot Reading';
+        document.getElementById('sh-desc').textContent = isEs
+          ? 'Moonphy te acompaña cada día con un calendario lunar preciso para consultar la fase lunar de hoy, el porcentaje de iluminación y el ciclo completo del mes, junto con una lectura rápida de Tarot de una sola carta.'
+          : 'Moonphy is your daily lunar calendar to check today’s moon phase, illumination percentage, and full monthly lunar cycle, paired with a quick one-card Tarot reading.';
+        document.getElementById('sh-stage').style.display = 'none';
+        document.getElementById('sh-metrics').style.display = 'none';
+        document.getElementById('sh-arc').style.display = 'none';
+      } else {
+        var fmtDate = now.toLocaleDateString(isEs ? 'es-ES' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+        document.getElementById('sh-date').textContent = (isEs ? 'HOY, ' : 'TODAY, ') + fmtDate.toUpperCase();
+        document.getElementById('sh-title').textContent = today.name;
+        if (!isEs) {
+          document.getElementById('sh-desc').textContent =
+            'Check today’s lunar phase, illumination percentage, and monthly lunar calendar, and draw a daily one-card Tarot reading.';
+        }
+        document.getElementById('sh-illum').textContent = (isEs ? 'Iluminación ' : 'Illumination ') + today.illum + '%';
+        document.getElementById('sh-age').textContent = (isEs ? 'Edad lunar ' : 'Lunar age ') + today.age.toFixed(1) + (isEs ? ' días' : ' days');
+        document.getElementById('sh-cycle').textContent = isEs
+          ? (today.waxing ? 'Ciclo Creciente' : 'Ciclo Menguante')
+          : (today.waxing ? 'Waxing Cycle' : 'Waning Cycle');
+
+        // Paint today's real lunar phase using the bundled NASA LRO WebP texture
+        var canvas = document.getElementById('sh-moon-canvas');
+        var ctx = canvas && canvas.getContext('2d');
+        function drawMoon(img) {
+          if (!ctx) return;
+          var w = canvas.width, r = w * 0.44, cx = w / 2, cy = w / 2;
+          ctx.clearRect(0, 0, w, w);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.clip();
+          if (img) {
+            ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
+          } else {
+            var g = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
+            g.addColorStop(0, '#F5F1FA');
+            g.addColorStop(1, '#9890AA');
+            ctx.fillStyle = g;
+            ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+          }
+          // Accurate night hemisphere shadow
+          var p = today.frac;
+          if (p < 0.01 || p > 0.99) {
+            ctx.fillStyle = 'rgba(7,11,18,0.90)';
+            ctx.fillRect(0, 0, w, w);
+          } else if (Math.abs(p - 0.5) >= 0.01) {
+            var cosT = Math.cos(2 * Math.PI * p);
+            var rx = Math.abs(cosT) * r;
+            ctx.fillStyle = 'rgba(7,11,18,0.89)';
+            ctx.beginPath();
+            if (p < 0.5) {
+              ctx.moveTo(cx, cy + r);
+              ctx.lineTo(0, cy + r);
+              ctx.lineTo(0, cy - r);
+              ctx.lineTo(cx, cy - r);
+              ctx.ellipse(cx, cy, Math.max(0.5, rx), r, 0, -Math.PI / 2, Math.PI / 2, cosT < 0);
+            } else {
+              ctx.moveTo(cx, cy - r);
+              ctx.lineTo(w, cy - r);
+              ctx.lineTo(w, cy + r);
+              ctx.lineTo(cx, cy + r);
+              ctx.ellipse(cx, cy, Math.max(0.5, rx), r, 0, Math.PI / 2, -Math.PI / 2, cosT < 0);
+            }
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        drawMoon(null);
+        var moonImg = new Image();
+        moonImg.onload = function () { drawMoon(moonImg); };
+        moonImg.src = 'assets/assets/images/moon_lro.webp';
+
+        // Render 5-day orbital arc preview
+        var arcEl = document.getElementById('sh-arc');
+        for (var off = -2; off <= 2; off++) {
+          var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
+          var info = phaseInfo(d);
+          var lbl = off === 0
+            ? (isEs ? 'HOY' : 'TODAY')
+            : d.toLocaleDateString(isEs ? 'es-ES' : 'en-US', { day: 'numeric', month: 'short' }).toUpperCase();
+          var cls = 'sh-arc-day' + (off === 0 ? ' mid' : (Math.abs(off) === 1 ? ' d1' : ' d2'));
+          var node = document.createElement('div');
+          node.className = cls;
+          node.innerHTML = '<span class="sh-arc-dot"></span><span>' + lbl + '</span><span>' + info.illum + '%</span>';
+          arcEl.appendChild(node);
+        }
+      }
+
+      // Progressive Flutter Web hydration on first user interaction
+      var flutterBooted = false;
+      function bootFlutter() {
+        if (flutterBooted) return;
+        flutterBooted = true;
+        for (var i = 0; i < events.length; i++) {
+          window.removeEventListener(events[i], bootFlutter);
+        }
+        var bar = document.getElementById('sh-loader');
+        if (bar) bar.classList.add('active');
+        var s = document.createElement('script');
+        s.src = 'flutter_bootstrap.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+
+      var events = ['pointerdown', 'touchstart', 'keydown', 'wheel'];
+      for (var i = 0; i < events.length; i++) {
+        window.addEventListener(events[i], bootFlutter, { once: true, passive: true });
+      }
+
+      window.addEventListener('flutter-first-frame', function () {
+        var shell = document.getElementById('moonphy-shell');
+        var bar = document.getElementById('sh-loader');
+        if (bar) bar.style.opacity = '0';
+        if (shell) {
+          shell.classList.add('hidden');
+          setTimeout(function () {
+            if (shell.parentNode) shell.parentNode.removeChild(shell);
+            if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+          }, 260);
+        }
+      });
+    })();
+  </script>
+  <script src="analytics-init.js" defer></script>
+</body>
+</html>

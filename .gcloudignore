@@ -1,0 +1,10 @@
+.git/
+.gitignore
+.dart_tool/
+.idea/
+build/
+coverage/
+android/
+ios/
+*.log
+*.iml

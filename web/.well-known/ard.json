@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ards-project/ard-spec/main/spec/schemas/ard-entry.schema.json",
+  "entries": [
+    {
+      "identifier": "urn:air:moonphy.netdan.dev:web:moonphy",
+      "displayName": "Moonphy — Daily Lunar Calendar & One-Card Tarot",
+      "description": "Web application providing today's astronomical moon phase, illumination percentage, full monthly lunar calendar in local time, and daily one-card Tarot readings in English and Spanish.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://moonphy.netdan.dev/llms.txt",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "capabilities": [
+        "lunar-phase-lookup",
+        "monthly-lunar-calendar",
+        "one-card-tarot-reading"
+      ],
+      "tags": [
+        "lunar-calendar",
+        "moon-phase",
+        "tarot",
+        "astronomy"
+      ],
+      "representativeQueries": [
+        "What is today's moon phase and illumination percentage?",
+        "Show the monthly lunar calendar with full moon dates",
+        "Draw a daily one-card Tarot reading with its meaning"
+      ],
+      "TrustManifest": {
+        "identity": "https://moonphy.netdan.dev",
+        "identityType": "https"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Moonphy
+
+> Daily lunar calendar and one-card Tarot reading web application at https://moonphy.netdan.dev/.
+
+## Pages
+- [Today — Daily Lunar Phase & 1-Card Tarot](https://moonphy.netdan.dev/): View today's lunar phase, illumination percentage, lunar age, waxing/waning cycle, 5-day orbital arc forecast, and draw a random 1-card Tarot reading in English or Spanish.
+- [Monthly Lunar Calendar](https://moonphy.netdan.dev/calendar): Full 28/29/30/31-day monthly lunar calendar with principal phase milestones in the user's local timezone.
+- [About Moonphy](https://moonphy.netdan.dev/about): Overview of Moonphy and social links.
